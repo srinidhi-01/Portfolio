@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme{--color-ink:#0B0A24;--color-paper:#F7F4FF;--color-grape:#8B3DFF;--color-pink:#FF3D9A;--color-lav:#C9B6FF;--color-cyan:#2DE2FF;--color-lime:#C6FF3D;--font-sans:Outfit,sans-serif;--font-display:"Bricolage Grotesque",sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{background:var(--color-ink);color:var(--color-paper);font-family:var(--font-sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14);backdrop-filter:blur(14px);border-radius:1.75rem;box-shadow:0 20px 50px rgb(0 0 0/.25)}
+.grad{background:linear-gradient(100deg,var(--color-cyan),var(--color-lav),var(--color-pink),var(--color-cyan));background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 7s linear infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 14s ease-in-out infinite alternate}
+:focus-visible{outline:3px solid var(--color-lime);outline-offset:3px}
+@keyframes slide{to{background-position:250%}}
+@keyframes float{to{transform:translate(60px,-50px) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
